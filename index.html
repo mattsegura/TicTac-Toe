@@ -3,101 +3,292 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tic Tac Toe</title>
+    <title>Tic Tac Toe - Play Now!</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
     <style>
         * {
             box-sizing: border-box;
+            margin: 0;
+            padding: 0;
         }
 
         body {
-            font-family: Arial, sans-serif;
+            font-family: 'Poppins', sans-serif;
             display: flex;
             justify-content: center;
             align-items: center;
             min-height: 100vh;
-            margin: 0;
-            background: #1a1a2e;
-            color: #eee;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #fff;
+            padding: 20px;
         }
 
         .container {
             text-align: center;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 30px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            max-width: 500px;
+            width: 100%;
         }
 
         h1 {
-            margin-bottom: 20px;
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+            letter-spacing: 2px;
+        }
+
+        .scoreboard {
+            display: flex;
+            justify-content: space-around;
+            margin: 30px 0;
+            gap: 20px;
+        }
+
+        .score-item {
+            background: rgba(255, 255, 255, 0.15);
+            padding: 15px 25px;
+            border-radius: 15px;
+            flex: 1;
+            transition: transform 0.3s ease;
+        }
+
+        .score-item:hover {
+            transform: translateY(-5px);
+        }
+
+        .score-label {
+            font-size: 0.9rem;
+            opacity: 0.9;
+            margin-bottom: 5px;
+        }
+
+        .score-value {
+            font-size: 2rem;
+            font-weight: 700;
+        }
+
+        .player-x {
+            color: #ff6b9d;
+        }
+
+        .player-o {
+            color: #4ecdc4;
         }
 
         .status {
-            font-size: 24px;
-            margin-bottom: 20px;
-            min-height: 36px;
+            font-size: 1.5rem;
+            margin-bottom: 30px;
+            min-height: 40px;
+            font-weight: 600;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
         }
 
         .board {
             display: grid;
-            grid-template-columns: repeat(3, 100px);
-            grid-template-rows: repeat(3, 100px);
-            gap: 5px;
-            margin: 0 auto 20px;
+            grid-template-columns: repeat(3, 1fr);
+            grid-template-rows: repeat(3, 1fr);
+            gap: 15px;
+            margin: 0 auto 30px;
+            max-width: 400px;
+            aspect-ratio: 1;
         }
 
         .cell {
-            width: 100px;
-            height: 100px;
-            background: #16213e;
-            border: 2px solid #0f3460;
-            font-size: 48px;
-            font-weight: bold;
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            border-radius: 20px;
+            font-size: 4rem;
+            font-weight: 700;
             cursor: pointer;
             display: flex;
             justify-content: center;
             align-items: center;
-            transition: background 0.2s;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cell::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0) 100%);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .cell:hover::before {
+            opacity: 1;
         }
 
         .cell:hover {
-            background: #1f4068;
+            transform: scale(1.05);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+        }
+
+        .cell:active {
+            transform: scale(0.95);
         }
 
         .cell.x {
-            color: #e94560;
+            color: #ff6b9d;
+            animation: popIn 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
         }
 
         .cell.o {
-            color: #00d9ff;
+            color: #4ecdc4;
+            animation: popIn 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+
+        @keyframes popIn {
+            0% { transform: scale(0); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
         }
 
         .cell.winner {
-            background: #0f3460;
-            animation: pulse 0.5s ease-in-out infinite alternate;
+            background: rgba(255, 255, 255, 0.4);
+            animation: winnerPulse 0.6s ease-in-out infinite alternate;
         }
 
-        @keyframes pulse {
-            from { transform: scale(1); }
-            to { transform: scale(1.05); }
+        @keyframes winnerPulse {
+            from { 
+                transform: scale(1);
+                box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            }
+            to { 
+                transform: scale(1.1);
+                box-shadow: 0 10px 30px rgba(255, 255, 255, 0.4);
+            }
+        }
+
+        .cell.disabled {
+            cursor: not-allowed;
+            opacity: 0.6;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
         }
 
         button {
-            padding: 12px 24px;
-            font-size: 18px;
-            background: #e94560;
+            padding: 15px 30px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
             color: white;
             border: none;
-            border-radius: 5px;
+            border-radius: 50px;
             cursor: pointer;
-            transition: background 0.2s;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            font-family: 'Poppins', sans-serif;
         }
 
         button:hover {
-            background: #ff6b6b;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+        }
+
+        button:active {
+            transform: translateY(-1px);
+        }
+
+        #resetScores {
+            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+            color: #333;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 30px 20px;
+            }
+
+            h1 {
+                font-size: 2.5rem;
+            }
+
+            .board {
+                gap: 10px;
+            }
+
+            .cell {
+                font-size: 3rem;
+                border-radius: 15px;
+            }
+
+            .scoreboard {
+                gap: 10px;
+            }
+
+            .score-item {
+                padding: 10px 15px;
+            }
+
+            .score-value {
+                font-size: 1.5rem;
+            }
+
+            button {
+                padding: 12px 24px;
+                font-size: 1rem;
+            }
+        }
+
+        @media (max-width: 400px) {
+            h1 {
+                font-size: 2rem;
+            }
+
+            .cell {
+                font-size: 2.5rem;
+            }
+
+            .status {
+                font-size: 1.2rem;
+            }
         }
     </style>
 </head>
 <body>
     <div class="container">
-        <h1>Tic Tac Toe</h1>
+        <h1>TIC TAC TOE</h1>
+        
+        <div class="scoreboard">
+            <div class="score-item">
+                <div class="score-label">Player X</div>
+                <div class="score-value player-x" id="scoreX">0</div>
+            </div>
+            <div class="score-item">
+                <div class="score-label">Draws</div>
+                <div class="score-value" id="scoreDraw">0</div>
+            </div>
+            <div class="score-item">
+                <div class="score-label">Player O</div>
+                <div class="score-value player-o" id="scoreO">0</div>
+            </div>
+        </div>
+
         <div class="status" id="status">Player X's turn</div>
+        
         <div class="board" id="board">
             <div class="cell" data-index="0"></div>
             <div class="cell" data-index="1"></div>
@@ -109,22 +300,35 @@
             <div class="cell" data-index="7"></div>
             <div class="cell" data-index="8"></div>
         </div>
-        <button id="restart">Restart Game</button>
+
+        <div class="buttons">
+            <button id="restart">New Game</button>
+            <button id="resetScores">Reset Scores</button>
+        </div>
     </div>
 
     <script>
         const cells = document.querySelectorAll('.cell');
         const status = document.getElementById('status');
         const restartBtn = document.getElementById('restart');
+        const resetScoresBtn = document.getElementById('resetScores');
+        const scoreXElement = document.getElementById('scoreX');
+        const scoreOElement = document.getElementById('scoreO');
+        const scoreDrawElement = document.getElementById('scoreDraw');
 
         let currentPlayer = 'X';
         let board = ['', '', '', '', '', '', '', '', ''];
         let gameActive = true;
+        let scores = {
+            X: 0,
+            O: 0,
+            draw: 0
+        };
 
         const winPatterns = [
-            [0, 1, 2], [3, 4, 5], [6, 7, 8], // rows
-            [0, 3, 6], [1, 4, 7], [2, 5, 8], // columns
-            [0, 4, 8], [2, 4, 6]             // diagonals
+            [0, 1, 2], [3, 4, 5], [6, 7, 8],
+            [0, 3, 6], [1, 4, 7], [2, 5, 8],
+            [0, 4, 8], [2, 4, 6]
         ];
 
         function handleCellClick(e) {
@@ -138,15 +342,21 @@
             cell.classList.add(currentPlayer.toLowerCase());
 
             if (checkWin()) {
-                status.textContent = `Player ${currentPlayer} wins!`;
+                status.textContent = `🎉 Player ${currentPlayer} wins! 🎉`;
                 gameActive = false;
                 highlightWinner();
+                scores[currentPlayer]++;
+                updateScoreboard();
+                disableBoard();
                 return;
             }
 
             if (board.every(cell => cell !== '')) {
-                status.textContent = "It's a draw!";
+                status.textContent = "🤝 It's a draw! 🤝";
                 gameActive = false;
+                scores.draw++;
+                updateScoreboard();
+                disableBoard();
                 return;
             }
 
@@ -170,6 +380,20 @@
             });
         }
 
+        function disableBoard() {
+            cells.forEach(cell => {
+                if (!cell.classList.contains('winner')) {
+                    cell.classList.add('disabled');
+                }
+            });
+        }
+
+        function updateScoreboard() {
+            scoreXElement.textContent = scores.X;
+            scoreOElement.textContent = scores.O;
+            scoreDrawElement.textContent = scores.draw;
+        }
+
         function restartGame() {
             currentPlayer = 'X';
             board = ['', '', '', '', '', '', '', '', ''];
@@ -177,12 +401,19 @@
             status.textContent = "Player X's turn";
             cells.forEach(cell => {
                 cell.textContent = '';
-                cell.classList.remove('x', 'o', 'winner');
+                cell.classList.remove('x', 'o', 'winner', 'disabled');
             });
+        }
+
+        function resetScores() {
+            scores = { X: 0, O: 0, draw: 0 };
+            updateScoreboard();
+            restartGame();
         }
 
         cells.forEach(cell => cell.addEventListener('click', handleCellClick));
         restartBtn.addEventListener('click', restartGame);
+        resetScoresBtn.addEventListener('click', resetScores);
     </script>
 </body>
 </html>
