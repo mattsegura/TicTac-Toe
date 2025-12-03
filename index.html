@@ -3,101 +3,176 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tic Tac Toe</title>
+    <title>🕹️ TIC TAC TOE 🕹️</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
     <style>
         * {
             box-sizing: border-box;
+            image-rendering: pixelated;
+            image-rendering: -moz-crisp-edges;
+            image-rendering: crisp-edges;
         }
 
         body {
-            font-family: Arial, sans-serif;
+            font-family: 'Press Start 2P', monospace;
             display: flex;
             justify-content: center;
             align-items: center;
             min-height: 100vh;
             margin: 0;
-            background: #1a1a2e;
-            color: #eee;
+            background: #000000;
+            color: #ffffff;
+            background-image: 
+                repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0, 255, 0, 0.03) 2px, rgba(0, 255, 0, 0.03) 4px);
         }
 
         .container {
             text-align: center;
+            padding: 20px;
+            background: #1a1a1a;
+            border: 8px solid #00ff00;
+            box-shadow: 
+                0 0 0 4px #000000,
+                0 0 0 12px #00ff00,
+                0 0 20px #00ff00,
+                inset 0 0 20px rgba(0, 255, 0, 0.1);
         }
 
         h1 {
-            margin-bottom: 20px;
+            margin-bottom: 30px;
+            font-size: 24px;
+            color: #00ff00;
+            text-shadow: 
+                3px 3px 0 #000000,
+                0 0 10px #00ff00;
+            letter-spacing: 2px;
         }
 
         .status {
-            font-size: 24px;
-            margin-bottom: 20px;
-            min-height: 36px;
+            font-size: 14px;
+            margin-bottom: 30px;
+            min-height: 50px;
+            color: #ffff00;
+            text-shadow: 2px 2px 0 #000000;
+            line-height: 1.6;
         }
 
         .board {
             display: grid;
             grid-template-columns: repeat(3, 100px);
             grid-template-rows: repeat(3, 100px);
-            gap: 5px;
-            margin: 0 auto 20px;
+            gap: 8px;
+            margin: 0 auto 30px;
+            padding: 8px;
+            background: #000000;
+            border: 6px solid #00ff00;
+            box-shadow: 
+                inset 0 0 0 2px #000000,
+                inset 0 0 0 4px #00ff00;
         }
 
         .cell {
             width: 100px;
             height: 100px;
-            background: #16213e;
-            border: 2px solid #0f3460;
+            background: #0a0a0a;
+            border: 4px solid #333333;
             font-size: 48px;
             font-weight: bold;
             cursor: pointer;
             display: flex;
             justify-content: center;
             align-items: center;
-            transition: background 0.2s;
+            transition: none;
+            box-shadow: 
+                inset -4px -4px 0 #000000,
+                inset 4px 4px 0 #555555;
+            position: relative;
         }
 
         .cell:hover {
-            background: #1f4068;
+            background: #1a1a1a;
+            border-color: #00ff00;
+            box-shadow: 
+                inset -4px -4px 0 #000000,
+                inset 4px 4px 0 #00ff00,
+                0 0 10px #00ff00;
         }
 
         .cell.x {
-            color: #e94560;
+            color: #ff0066;
+            text-shadow: 
+                3px 3px 0 #000000,
+                0 0 10px #ff0066;
         }
 
         .cell.o {
-            color: #00d9ff;
+            color: #00ffff;
+            text-shadow: 
+                3px 3px 0 #000000,
+                0 0 10px #00ffff;
         }
 
         .cell.winner {
-            background: #0f3460;
-            animation: pulse 0.5s ease-in-out infinite alternate;
+            background: #ffff00;
+            border-color: #ffff00;
+            animation: blink 0.3s step-end infinite;
+            box-shadow: 
+                0 0 20px #ffff00,
+                inset 0 0 20px rgba(255, 255, 0, 0.5);
         }
 
-        @keyframes pulse {
-            from { transform: scale(1); }
-            to { transform: scale(1.05); }
+        .cell.winner.x {
+            color: #ff0066;
+        }
+
+        .cell.winner.o {
+            color: #00ffff;
+        }
+
+        @keyframes blink {
+            0%, 50% { opacity: 1; }
+            51%, 100% { opacity: 0.7; }
         }
 
         button {
-            padding: 12px 24px;
-            font-size: 18px;
-            background: #e94560;
-            color: white;
-            border: none;
-            border-radius: 5px;
+            padding: 16px 32px;
+            font-size: 14px;
+            font-family: 'Press Start 2P', monospace;
+            background: #ff0066;
+            color: #ffffff;
+            border: 4px solid #ffffff;
             cursor: pointer;
-            transition: background 0.2s;
+            transition: none;
+            box-shadow: 
+                4px 4px 0 #000000,
+                0 0 10px #ff0066;
+            text-shadow: 2px 2px 0 #000000;
         }
 
         button:hover {
-            background: #ff6b6b;
+            background: #00ffff;
+            color: #000000;
+            border-color: #00ffff;
+            box-shadow: 
+                4px 4px 0 #000000,
+                0 0 20px #00ffff;
+            transform: translate(-2px, -2px);
+        }
+
+        button:active {
+            transform: translate(2px, 2px);
+            box-shadow: 
+                2px 2px 0 #000000,
+                0 0 10px #00ffff;
         }
     </style>
 </head>
 <body>
     <div class="container">
-        <h1>Tic Tac Toe</h1>
-        <div class="status" id="status">Player X's turn</div>
+        <h1>🕹️ TIC TAC TOE 🕹️</h1>
+        <div class="status" id="status">PLAYER X'S TURN</div>
         <div class="board" id="board">
             <div class="cell" data-index="0"></div>
             <div class="cell" data-index="1"></div>
@@ -109,7 +184,7 @@
             <div class="cell" data-index="7"></div>
             <div class="cell" data-index="8"></div>
         </div>
-        <button id="restart">Restart Game</button>
+        <button id="restart">RESTART</button>
     </div>
 
     <script>
@@ -138,20 +213,20 @@
             cell.classList.add(currentPlayer.toLowerCase());
 
             if (checkWin()) {
-                status.textContent = `Player ${currentPlayer} wins!`;
+                status.textContent = `PLAYER ${currentPlayer} WINS!`;
                 gameActive = false;
                 highlightWinner();
                 return;
             }
 
             if (board.every(cell => cell !== '')) {
-                status.textContent = "It's a draw!";
+                status.textContent = "DRAW GAME!";
                 gameActive = false;
                 return;
             }
 
             currentPlayer = currentPlayer === 'X' ? 'O' : 'X';
-            status.textContent = `Player ${currentPlayer}'s turn`;
+            status.textContent = `PLAYER ${currentPlayer}'S TURN`;
         }
 
         function checkWin() {
@@ -174,7 +249,7 @@
             currentPlayer = 'X';
             board = ['', '', '', '', '', '', '', '', ''];
             gameActive = true;
-            status.textContent = "Player X's turn";
+            status.textContent = "PLAYER X'S TURN";
             cells.forEach(cell => {
                 cell.textContent = '';
                 cell.classList.remove('x', 'o', 'winner');
