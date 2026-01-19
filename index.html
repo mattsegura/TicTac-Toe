@@ -28,6 +28,25 @@
             margin-bottom: 20px;
         }
 
+        .score {
+            font-size: 20px;
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+
+        .score-x {
+            color: #e94560;
+        }
+
+        .score-o {
+            color: #00d9ff;
+        }
+
+        .score-separator {
+            margin: 0 15px;
+            color: #888;
+        }
+
         .status {
             font-size: 24px;
             margin-bottom: 20px;
@@ -97,6 +116,11 @@
 <body>
     <div class="container">
         <h1>Tic Tac Toe</h1>
+        <div class="score" id="score">
+            <span class="score-x">Player X: <span id="scoreX">0</span></span>
+            <span class="score-separator">|</span>
+            <span class="score-o">Player O: <span id="scoreO">0</span></span>
+        </div>
         <div class="status" id="status">Player X's turn</div>
         <div class="board" id="board">
             <div class="cell" data-index="0"></div>
@@ -116,10 +140,14 @@
         const cells = document.querySelectorAll('.cell');
         const status = document.getElementById('status');
         const restartBtn = document.getElementById('restart');
+        const scoreXElement = document.getElementById('scoreX');
+        const scoreOElement = document.getElementById('scoreO');
 
         let currentPlayer = 'X';
         let board = ['', '', '', '', '', '', '', '', ''];
         let gameActive = true;
+        let scoreX = 0;
+        let scoreO = 0;
 
         const winPatterns = [
             [0, 1, 2], [3, 4, 5], [6, 7, 8], // rows
@@ -141,6 +169,7 @@
                 status.textContent = `Player ${currentPlayer} wins!`;
                 gameActive = false;
                 highlightWinner();
+                updateScore();
                 return;
             }
 
@@ -168,6 +197,16 @@
                     });
                 }
             });
+        }
+
+        function updateScore() {
+            if (currentPlayer === 'X') {
+                scoreX++;
+                scoreXElement.textContent = scoreX;
+            } else {
+                scoreO++;
+                scoreOElement.textContent = scoreO;
+            }
         }
 
         function restartGame() {
