@@ -116,6 +116,7 @@
         const cells = document.querySelectorAll('.cell');
         const status = document.getElementById('status');
         const restartBtn = document.getElementById('restart');
+        const resetBtn = document.getElementById('reset');
 
         let currentPlayer = 'X';
         let board = ['', '', '', '', '', '', '', '', ''];
@@ -183,6 +184,7 @@
 
         cells.forEach(cell => cell.addEventListener('click', handleCellClick));
         restartBtn.addEventListener('click', restartGame);
+        resetBtn.addEventListener('click', restartGame);
     </script>
 </body>
 </html>
