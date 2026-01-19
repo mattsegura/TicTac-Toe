@@ -87,6 +87,7 @@
             border-radius: 5px;
             cursor: pointer;
             transition: background 0.2s;
+            margin: 0 5px;
         }
 
         button:hover {
@@ -110,12 +111,14 @@
             <div class="cell" data-index="8"></div>
         </div>
         <button id="restart">Restart Game</button>
+        <button id="reset">Reset</button>
     </div>
 
     <script>
         const cells = document.querySelectorAll('.cell');
         const status = document.getElementById('status');
         const restartBtn = document.getElementById('restart');
+        const resetBtn = document.getElementById('reset');
 
         let currentPlayer = 'X';
         let board = ['', '', '', '', '', '', '', '', ''];
@@ -183,6 +186,7 @@
 
         cells.forEach(cell => cell.addEventListener('click', handleCellClick));
         restartBtn.addEventListener('click', restartGame);
+        resetBtn.addEventListener('click', restartGame);
     </script>
 </body>
 </html>
